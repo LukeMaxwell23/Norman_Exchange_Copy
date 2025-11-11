@@ -1,5 +1,5 @@
 class ListingsController < ApplicationController
-    before_action :authenticate_user!, except: [:index, :show]
+    before_action :authenticate_user!, except: [ :index, :show ]
 
     def index
         @listings = Listing.all
@@ -8,7 +8,7 @@ class ListingsController < ApplicationController
     def show
         @listing = Listing.find(params[:id])
     end
-    
+
     def new
         @listing = current_user.listings.build
     end
@@ -16,7 +16,7 @@ class ListingsController < ApplicationController
     def create
         @listing = current_user.listings.build(listing_params)
         if @listing.save
-            redirect_to @listing, notice: 'Listing was successfully created.'
+            redirect_to @listing, notice: "Listing was successfully created."
         else
             render :new
         end

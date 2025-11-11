@@ -4,7 +4,7 @@ class PagesController < ApplicationController
 
   def about
   end
-  
-  def profile
+
+  def user
   end
 end

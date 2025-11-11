@@ -1,13 +1,13 @@
 Rails.application.routes.draw do
-   root "pages#home"
-  get "about", to: "pages#about"
-  get "profile", to: "pages#profile"  
-  
-  get "pages/user"
-  get "pages/home"
-  get "pages/about"
-  devise_for :users
+  root "pages#home"
 
+  get "about", to: "pages#about"
+
+  resources :posts
+
+  devise_for :users
+  resources :users, only: [ :show ]   # plural, not :user
+  get "profile", to: "users#profile", as: "profile"  # optional shortcut route
 
   resources :listings
 
